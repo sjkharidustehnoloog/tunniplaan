@@ -78,7 +78,7 @@ const DAYS=["Esmaspäev","Teisipäev","Kolmapäev","Neljapäev","Reede"],SH=["E"
 const MODES=[["k","Klassid"],["r","Ruumid"]];
 const FULL={Est:"Eesti keel",Mat:"Matemaatika",Ingl:"Inglise keel",Keh:"Kehaline kasvatus",Lo:"Loodusõpetus",Mus:"Muusika",Ajal:"Ajalugu",Bio:"Bioloogia",Geo:"Geograafia",Füs:"Füüsika",Kem:"Keemia",Vene:"Vene keel",Soome:"Soome keel",Ku:"Kunst",Käsit:"Käsitöö",Tehn:"Tehnoloogiaõpe",Info:"Informaatika",Ühõp:"Ühiskonnaõpetus",Kirj:"Kirjandus",Inõp:"Inimeseõpetus",PPR:"Pikapäevarühm",MUK:"Mudilaskoor",TöpKu:"Tööõpetus ja kunst",Töp:"Tööõpetus",Pill:"Pilliring",Sport:"Sport Kooli",Jalgp:"Jalgpall",Lugem:"Lugemisisu",Male:"Male",InimKiVa:"Inimeseõpetus ja KiVa",KodTehn:"Kodundus ja tehnoloogia",KuKäsTehn:"Kunst, käsitöö ja tehnoloogia","E-":"E-tund","Ette":"Ettevõtlus","Fil":"Filosoofia","FinJuht":"Finantsjuhtimine","Karj":"Karjääriõpetus","KiVa":"Kiusamisvaba programm","LooIn":"Loodus- ja inimeseõpetus","M.Aja":"Maailma ajalugu","Maj":"Majandus","MatK":"Kitsas matemaatika","MatL":"Lai matemaatika","Meedia":"Meedia","PSÜ":"Psühholoogia","Pere":"Perekonnaõpetus","Riik":"Riigikaitse","Rütm":"Rütmika","SpEng":"Spordisuuna inglise keel","Suhtl":"Suhtlusõpetus","Trenn":"Trenn","Uuri":"Uurimistöö","ÕKõrg":"Õppimine kõrgkoolis","Liiklus":"Liiklusõpetus"};
 const $=id=>document.getElementById(id);
-const ALL_CLASSES=[...D.classes,"S 3. kl","S 4. kl","S 5. kl","T I","T II","T III","T IV","T V","T VI","T 8E"];
+const ALL_CLASSES=[...D.classes,"S 3. kl","S 4. kl","S 5. kl","T 1. kl","T 2. kl","T 3. kl","T 4. kl","T 5. kl","T 6. kl","T 8E"];
 const idx={k:{},o:{},r:{}};
 for(const c of ALL_CLASSES)for(const e of (D.data[c]||[]))for(const [m,v] of [["k",c],["o",e.t],["r",e.r]]){
  if(!v)continue;const g=idx[m][v]=idx[m][v]||{};
