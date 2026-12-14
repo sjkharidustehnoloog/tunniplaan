@@ -100,7 +100,8 @@ function chips(){
  $("chips").innerHTML=h}
 function line(o){const e=o.e,c=D.colors[e.subj]||"#9aa4b5",a=[];
  if(mode!="o"&&e.t)a.push(e.t);if(mode!="k"&&o.cl.length)a.push(o.cl.join(", "));if(mode!="r"&&e.r&&e.r!="Tääksi"&&e.r!="Sürgavere")a.push(e.r);
- return `<div class="l" style="--c:${c}"><b title="${FULL[e.subj]||""}">${e.subj}</b><span>${a.join(" · ")}</span></div>`}
+ const title=(mode=="k"&&(cur.startsWith("S ")||cur.startsWith("T ")))?(FULL[e.subj]||e.subj):e.subj;
+ return `<div class="l" style="--c:${c}"><b title="${FULL[e.subj]||""}">${title}</b><span>${a.join(" · ")}</span></div>`}
 function nowSlot(times){const n=new Date(),m=n.getHours()*60+n.getMinutes();
  for(let i=0;i<times.length;i++){if(!times[i])continue;const [a,b]=times[i].split("-").map(x=>{const [h,mi]=x.split(":");return +h*60+ +mi});if(m>=a&&m<b)return i}return -1}
 function render(){
