@@ -81,7 +81,7 @@ const $=id=>document.getElementById(id);
 const ALL_CLASSES=[...D.classes,"S 3. kl","S 4. kl","S 5. kl","T 1. kl","T 2. kl","T 3. kl","T 4. kl","T 5. kl","T 6. kl","T 8E"];
 const idx={k:{},o:{},r:{}};
 for(const c of ALL_CLASSES)for(const e of (D.data[c]||[]))for(const [m,v] of [["k",c],["o",e.t],["r",e.r]]){
- if(!v)continue;const g=idx[m][v]=idx[m][v]||{};
+ if(!v||(m=="r"&&(v=="Tääksi"||v=="Sürgavere")))continue;const g=idx[m][v]=idx[m][v]||{};
  const k=[e.d,e.s,e.subj,e.t,e.r].join("|"),o=g[k]=g[k]||{e,cl:[]};
  if(m!="k"&&!o.cl.includes(c))o.cl.push(c);
 }
@@ -99,7 +99,7 @@ function chips(){
   if(l.length)h+=`<div class="grp"><small>${t}</small>${l.map(n=>`<button class="chip${n==cur?" on":""}" data-n="${n}">${n.replace(/^[ST] /,"")}</button>`).join("")}</div>`}
  $("chips").innerHTML=h}
 function line(o){const e=o.e,c=D.colors[e.subj]||"#9aa4b5",a=[];
- if(mode!="o"&&e.t)a.push(e.t);if(mode!="k"&&o.cl.length)a.push(o.cl.join(", "));if(mode!="r"&&e.r)a.push(e.r);
+ if(mode!="o"&&e.t)a.push(e.t);if(mode!="k"&&o.cl.length)a.push(o.cl.join(", "));if(mode!="r"&&e.r&&e.r!="Tääksi"&&e.r!="Sürgavere")
  return `<div class="l" style="--c:${c}"><b title="${FULL[e.subj]||""}">${e.subj}</b><span>${a.join(" · ")}</span></div>`}
 function nowSlot(times){const n=new Date(),m=n.getHours()*60+n.getMinutes();
  for(let i=0;i<times.length;i++){if(!times[i])continue;const [a,b]=times[i].split("-").map(x=>{const [h,mi]=x.split(":");return +h*60+ +mi});if(m>=a&&m<b)return i}return -1}
