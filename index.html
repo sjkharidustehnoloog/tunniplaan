@@ -85,8 +85,8 @@ for(const c of D.classes)for(const e of D.data[c])for(const [m,v] of [["k",c],["
  if(m!="k"&&!o.cl.includes(c))o.cl.push(c);
 }
 const nat=(a,b)=>a.localeCompare(b,"et",{numeric:true});
-const names={k:D.classes,o:Object.keys(idx.o).sort(nat),r:Object.keys(idx.r).sort(nat)};
-const GR=[["1.–3. klass",/^[1-3][ab]$/],["4.–6. klass",/^[4-6][ab]$/],["7.–9. klass",/^[7-9][ab]$/],["Gümnaasium",/^1[0-2]S/]];
+const names={k:[...D.classes,"Sürgavere"],o:Object.keys(idx.o).sort(nat),r:Object.keys(idx.r).sort(nat)};
+const GR=[["1.–3. klass",/^[1-3][ab]$/],["4.–6. klass",/^[4-6][ab]$/],["7.–9. klass",/^[7-9][ab]$/],["Gümnaasium",/^1[0-2]S/],["Sürgavere",/^Sürgavere$/]];
 const ROOMG=[["Klassiruumid",/^\d/],["Muud ruumid",/./]];
 let mode="k",cur=D.classes[0];
 
@@ -101,11 +101,15 @@ function line(o){const e=o.e,c=D.colors[e.subj]||"#9aa4b5",a=[];
 function nowSlot(){const n=new Date(),m=n.getHours()*60+n.getMinutes();
  for(let i=0;i<10;i++){const [a,b]=D.times[i].split("-").map(x=>{const [h,mi]=x.split(":");return +h*60+ +mi});if(m>=a&&m<b)return i}return -1}
 function render(){
- const items=Object.values(idx[mode][cur]||{});
  const T=(new Date().getDay()+6)%7,ns=nowSlot();
+ if(mode=="k"&&cur=="Sürgavere"){
+  $("h").textContent="Sürgavere";
+  $("tb").innerHTML='<tr><td style="padding:12px;text-align:center"><img src="surgavere.png" alt="Sürgavere tunniplaan" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:auto"></td></tr>';
+  return;
+ }
+ const items=Object.values(idx[mode][cur]||{});
  const used=[...Array(10).keys()].filter(s=>items.some(o=>o.e.s==s));
  $("h").textContent=(mode=="k"?cur+" klass":"Ruum "+cur);
- 
  if(!used.length){$("tb").innerHTML='<tr><td class="empty">Selleks valikuks tunde ei ole.</td></tr>';return}
  let h="<tr><th class=t></th>"+DAYS.map((n,i)=>`<th class="${i==T?"today":""}">${n}</th>`).join("")+"</tr>";
  for(const s of used){
